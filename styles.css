@@ -1107,17 +1107,26 @@ button {
   transform: scale(1.05);
 }
 
-/* Enfoque y encuadre fotográfico personalizado para Juan Quintero y Fernando Carmona */
-.barber-card__image img[src*="barber-1.jpg"],
-.barber-card__image img[src*="barber-2.jpg"] {
+/* Enfoque y encuadre fotográfico personalizado para Juan Quintero */
+.barber-card__image img[src*="barber-1.jpg"] {
   object-position: 60% 16%;
   transform: scale(1.2);
   transform-origin: 60% 18%;
 }
 
-.barber-card:hover .barber-card__image img[src*="barber-1.jpg"],
-.barber-card:hover .barber-card__image img[src*="barber-2.jpg"] {
+.barber-card:hover .barber-card__image img[src*="barber-1.jpg"] {
   transform: scale(1.28);
+}
+
+/* Enfoque y encuadre fotográfico personalizado para Fernando Carmona */
+.barber-card__image img[src*="barber-2.jpg"] {
+  object-position: 52% 36%;
+  transform: scale(1.16);
+  transform-origin: 52% 38%;
+}
+
+.barber-card:hover .barber-card__image img[src*="barber-2.jpg"] {
+  transform: scale(1.24);
 }
 
 .barber-card__info {
@@ -2975,11 +2984,16 @@ button {
   object-fit: cover;
 }
 
-.barber-avatar img[src*="barber-1.jpg"],
-.barber-avatar img[src*="barber-2.jpg"] {
+.barber-avatar img[src*="barber-1.jpg"] {
   object-position: 60% 22%;
   transform: scale(1.5);
   transform-origin: 60% 22%;
+}
+
+.barber-avatar img[src*="barber-2.jpg"] {
+  object-position: 48% 44%;
+  transform: scale(2.2);
+  transform-origin: 48% 44%;
 }
 
 .barber-info { flex: 1; min-width: 0; }
@@ -3401,10 +3415,14 @@ button {
 }
 
 /* Regla general para fotos de los barberos Juan y Fernando */
-img[src*="barber-1.jpg"],
-img[src*="barber-2.jpg"] {
+img[src*="barber-1.jpg"] {
   object-fit: cover;
   object-position: 60% 16%;
+}
+
+img[src*="barber-2.jpg"] {
+  object-fit: cover;
+  object-position: 50% 25%;
 }
 
 /* ============================================================

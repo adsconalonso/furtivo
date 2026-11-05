@@ -734,7 +734,7 @@ const bookingModalHTML = `
                 <div class="barber-radio"></div>
               </div>
               <div class="barber-card-premium" data-barber="fernando">
-                <div class="barber-avatar"><img src="assets/images/barber-2.jpg?v=FINAL" alt="Fernando Carmona"></div>
+                <div class="barber-avatar"><img src="assets/images/barber-2.jpg?v=20261105-v1" alt="Fernando Carmona"></div>
                 <div class="barber-info">
                   <h4>Fernando Carmona</h4>
                   <p>Disponible 1:00 PM – 10:00 PM</p>
