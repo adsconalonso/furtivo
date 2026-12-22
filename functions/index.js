@@ -26,14 +26,14 @@ const CALENDARS = {
 // Horarios de atención de cada barbero
 const BARBER_SCHEDULES = {
   juan:     { name: "Juan Quintero",   startH: 10, endH: 22 }, // 10:00 AM a 10:00 PM (última cita 9:00 PM)
-  fernando: { name: "Fernando Carmona", startH: 13, endH: 22 }, // 1:00 PM a 10:00 PM (última cita 9:00 PM)
+  fernando: { name: "Fernando Carmona", startH: 10, endH: 22 }, // 10:00AM a 10:00 PM (última cita 9:00 PM)
 };
 
 // Horarios especiales por fecha (YYYY-MM-DD): sobrescriben startH del barbero
 const SPECIAL_SCHEDULES = {
-  "2026-12-22": { fernando: 10 },
-  "2026-12-23": { fernando: 10 },
-  "2026-12-24": { fernando: 10 },
+  "2026-12-22": { fernando: 8, juan: 8 },
+  "2026-12-23": { fernando: 8, juan: 8 },
+  "2026-12-24": { fernando: 8, juan: 8 },
   "2026-12-29": { fernando: 8, juan: 8 },
   "2026-12-30": { fernando: 8, juan: 8 },
   "2026-12-31": { fernando: 8, juan: 8 },

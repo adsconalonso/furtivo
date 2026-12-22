@@ -836,12 +836,12 @@ const bookingModalHTML = `
 
 const BARBER_SCHEDULES = {
   juan:     { name: 'Juan Quintero',   startH: 10, endH: 22 },  // 10AM–10PM (última cita 9PM)
-  fernando: { name: 'Fernando Carmona', startH: 13, endH: 22 }, // 1PM–10PM (última cita 9PM)
+  fernando: { name: 'Fernando Carmona', startH: 10, endH: 22 }, // 10AM–10PM (última cita 9PM)
 };
 
 // Horarios especiales por fecha ("D Mes"): sobrescriben startH (mantener igual a functions/index.js)
 const SPECIAL_SCHEDULES = {
-  '22 Dic': { fernando: 10 }, '23 Dic': { fernando: 10 }, '24 Dic': { fernando: 10 },
+  '22 Dic': { fernando: 8, juan: 8 }, '23 Dic': { fernando: 8, juan: 8 }, '24 Dic': { fernando: 8, juan: 8 },
   '29 Dic': { fernando: 8, juan: 8 }, '30 Dic': { fernando: 8, juan: 8 }, '31 Dic': { fernando: 8, juan: 8 },
 };
 function getScheduleForDate(barber, dateStr) {
