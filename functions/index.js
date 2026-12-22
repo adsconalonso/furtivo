@@ -29,6 +29,24 @@ const BARBER_SCHEDULES = {
   fernando: { name: "Fernando Carmona", startH: 13, endH: 22 }, // 1:00 PM a 10:00 PM (última cita 9:00 PM)
 };
 
+// Horarios especiales por fecha (YYYY-MM-DD): sobrescriben startH del barbero
+const SPECIAL_SCHEDULES = {
+  "2026-12-22": { fernando: 10 },
+  "2026-12-23": { fernando: 10 },
+  "2026-12-24": { fernando: 10 },
+  "2026-12-29": { fernando: 8, juan: 8 },
+  "2026-12-30": { fernando: 8, juan: 8 },
+  "2026-12-31": { fernando: 8, juan: 8 },
+};
+
+function getScheduleForDate(barber, year, monthIndex, diaNum) {
+  const base = BARBER_SCHEDULES[barber];
+  if (!base) return base;
+  const key = `${year}-${String(monthIndex + 1).padStart(2, "0")}-${String(diaNum).padStart(2, "0")}`;
+  const startH = SPECIAL_SCHEDULES[key]?.[barber];
+  return startH !== undefined ? { ...base, startH } : base;
+}
+
 // ==========================================
 // HELPERS DE FECHA Y HORA (COLOMBIA GMT-5)
 // ==========================================
@@ -156,12 +174,12 @@ exports.getDisponibilidad = onRequest(
       }
 
       const calendarId = CALENDARS[barber];
-      const schedule = BARBER_SCHEDULES[barber];
+      const { year, monthIndex, diaNum } = parseDateStrToDay(dateStr);
+      const schedule = getScheduleForDate(barber, year, monthIndex, diaNum);
       if (!calendarId || !schedule) {
         return res.status(400).json({ error: `Barbero no válido o sin horario: ${barber}` });
       }
 
-      const { year, monthIndex, diaNum } = parseDateStrToDay(dateStr);
       const colombiaNow = getColombiaNow();
       const isTodayInColombia = (
         colombiaNow.getFullYear() === year &&
